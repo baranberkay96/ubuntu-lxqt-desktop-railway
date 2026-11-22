@@ -159,6 +159,20 @@ write_login_file() {
   unset PASSWORD PASSWD SELKIES_BASIC_AUTH_PASSWORD
 }
 
+# Railway's Free plan gives 0.5 GB per service: the desktop itself fits, but
+# Chromium does not, and the kernel then kills apps or the whole container.
+report_memory() {
+  local max mib
+  max="$(cat /sys/fs/cgroup/memory.max 2> /dev/null || true)"
+  [[ "$max" =~ ^[0-9]+$ ]] || { log "Memory limit: none detected."; return 0; }
+  mib=$(( max / 1048576 ))
+  if (( mib < 900 )); then
+    log "WARNING: this service has only ${mib} MiB of RAM (Railway Free plan: 0.5 GB). The desktop starts, but a web browser needs more and gets killed. Minimum plan for real use: Trial (1 GB); Hobby with 2 GB or more for Chromium with several tabs."
+  else
+    log "Memory limit: ${mib} MiB."
+  fi
+}
+
 check_volume() {
   if command -v mountpoint > /dev/null 2>&1 && ! mountpoint -q "$CONFIG_DIR"; then
     log "WARNING: ${CONFIG_DIR} is not a mounted volume. The home directory is lost on every redeploy."
@@ -311,6 +325,7 @@ main() {
   validate_settings
   write_login_file
   check_volume
+  report_memory
   report_shared_memory
   prepare_s6_runtime
   dump_environment
