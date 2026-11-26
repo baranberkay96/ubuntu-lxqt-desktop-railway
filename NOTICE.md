@@ -2,7 +2,7 @@
 
 ## Base image and its components
 
-The service is built `FROM lscr.io/linuxserver/webtop:ubuntu-lxqt-8eee505a-ls6@sha256:ba4ccfec4e4a24c3279de24090a004143bf2bea92f8c6e1cff355dd2378586f8` (built 2026-11-03). The image is used as published by linuxserver.io. This repository contains no copy of its source files.
+The service is built `FROM ghcr.io/linuxserver/webtop:ubuntu-lxqt-8eee505a-ls6@sha256:ba4ccfec4e4a24c3279de24090a004143bf2bea92f8c6e1cff355dd2378586f8` (built 2026-11-03). The image is used as published by linuxserver.io. This repository contains no copy of its source files.
 
 | Component | Source | License | How it is used |
 |---|---|---|---|

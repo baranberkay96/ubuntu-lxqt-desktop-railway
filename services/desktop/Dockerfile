@@ -5,9 +5,11 @@
 # Base: linuxserver.io webtop, release ubuntu-lxqt-8eee505a-ls6 (built 2026-11-03, git
 # revision 3d6a5c4d of ubuntu-lxqt of linuxserver/docker-webtop).
 # The digest is the multi-arch index, identical on lscr.io, ghcr.io and
-# Docker Hub. To upgrade, replace tag and digest together with a newer
+# Docker Hub. It is pulled from ghcr.io directly: lscr.io only redirects
+# there, and a failed redirect (seen 2026-11-18) fails the whole build. To
+# upgrade, replace tag and digest together with a newer
 # "ubuntu-lxqt-<hash>-ls<n>" release and redeploy.
-FROM lscr.io/linuxserver/webtop:ubuntu-lxqt-8eee505a-ls6@sha256:ba4ccfec4e4a24c3279de24090a004143bf2bea92f8c6e1cff355dd2378586f8
+FROM ghcr.io/linuxserver/webtop:ubuntu-lxqt-8eee505a-ls6@sha256:ba4ccfec4e4a24c3279de24090a004143bf2bea92f8c6e1cff355dd2378586f8
 
 # Image defaults for Railway. Variables set on the Railway service win.
 #  - PUID/PGID 1000: fixed owner of the /config volume. Do not change them
