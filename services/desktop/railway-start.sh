@@ -377,7 +377,8 @@ mark_apps() {
     (( pages >= APP_MIN_PAGES )) || continue
     case "$name" in
       selkies* | Xvfb | nginx | pulseaudio | s6-* | catatonit | podman-init | cupsd | polkitd | udisksd | cron) continue ;;
-      lxqt-* | pcmanfm-qt | openbox* | Xwayland) continue ;;
+      lxqt-* | pcmanfm-qt | openbox*) continue ;;
+      labwc | kwin* | Xwayland | pipewire* | wireplumber) continue ;;
       dbus-* | gvfs* | at-spi* | xdg-* | polkit* | startwm* | bash | sh | sudo) continue ;;
       apt* | dpkg*) continue ;;
     esac
